@@ -1008,7 +1008,7 @@ jobs:
       - name: Deploy verified APT repository to GitHub Pages
         if: steps.release_state.outputs.state != 'published'
         id: deploy_apt_pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Verify public APT repository matches the staged site
         if: steps.release_state.outputs.state != 'published'
