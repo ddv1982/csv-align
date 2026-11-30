@@ -1001,7 +1001,7 @@ jobs:
 
       - name: Upload verified staged APT Pages artifact
         if: steps.release_state.outputs.state != 'published'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: staged-pages
 
