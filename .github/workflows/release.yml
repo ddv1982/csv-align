@@ -997,7 +997,7 @@ jobs:
 
       - name: Configure GitHub Pages
         if: steps.release_state.outputs.state != 'published'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload verified staged APT Pages artifact
         if: steps.release_state.outputs.state != 'published'
