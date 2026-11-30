@@ -1,8 +1,8 @@
 [package]
 name = "csv-align"
-version = "2.2.4"
+version = "2.2.5"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.92"
 description = "CSV file comparison tool with modern web UI"
 license = "MIT"
 
@@ -24,7 +24,7 @@ tempfile = "3.27.0"
 
 # Web server dependencies
 axum = { version = "0.8.9", features = ["multipart"] }
-tokio = { version = "1.52.3", features = ["macros", "rt-multi-thread", "net", "sync"] }
+tokio = { version = "1.53.3", features = ["macros", "rt-multi-thread", "net", "sync"] }
 tower-http = { version = "0.7.0", features = ["cors", "fs"] }
 uuid = { version = "1.23.3", features = ["v4"] }
 parking_lot = "0.12.5"

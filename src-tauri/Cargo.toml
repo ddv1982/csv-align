@@ -1,22 +1,22 @@
 [package]
 name = "csv-align-app"
-version = "2.2.4"
+version = "2.2.5"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.92"
 description = "CSV file comparison desktop application"
 license = "MIT"
 
 [build-dependencies]
-tauri-build = { version = "2.6.2", features = [] }
+tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
-tauri = "2.11.2"
-tauri-plugin-dialog = "2.7.1"
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-dialog = "2.8.4"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
 uuid = { version = "1.23.3", features = ["v4"] }
 thiserror = "2.0.18"
-anyhow = "1.0.102"
+anyhow = "1.0.103"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
 
@@ -24,7 +24,12 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
 csv-align = { path = ".." }
 
 [dev-dependencies]
-tauri = { version = "2.11.2", features = ["test"] }
+tauri = { version = "2.13.0", features = ["test"] }
+
+[patch.crates-io]
+# Keep the native GTK file picker on the GTK bindings used by Tauri 2.13.
+# Remove this when the dialog plugin accepts a published RFD with GTK 0.19.
+rfd = { git = "https://github.com/PolyMeilex/rfd.git", rev = "aae58e41ad4470cb7533a1bcfa39a9bcd118ab27" }
 
 [features]
 default = ["custom-protocol"]
