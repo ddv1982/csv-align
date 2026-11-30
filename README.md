@@ -40,7 +40,9 @@ Open the `.dmg` and drag CSV Align into Applications.
 
 ### Linux
 
-Linux builds require a distro with **WebKitGTK 4.1**.
+Linux builds require a distro with **WebKitGTK 4.1**. When building from
+source on Debian or Ubuntu, install `libdbus-1-dev` alongside the usual Tauri
+prerequisites.
 
 Enable the repository once per machine:
 
@@ -70,7 +72,7 @@ The standalone `.AppImage`, `.deb`, and `.rpm` release assets remain available a
 
 ### Prerequisites
 
-- Rust 1.88+ (minimum supported version, tested with locked dependencies)
+- Rust 1.92+ (minimum supported version, tested with locked dependencies)
 - Node.js 22+
 - npm
 
@@ -113,7 +115,7 @@ Make sure you have already installed the frontend dependencies with `cd frontend
 Install the Tauri CLI first:
 
 ```bash
-cargo install tauri-cli --locked --version "2.11.3"
+cargo install tauri-cli --locked --version "2.13.0"
 ```
 
 ```bash
@@ -157,9 +159,22 @@ cargo test --manifest-path src-tauri/Cargo.toml
 npm --prefix frontend test
 
 # Minimum supported Rust version (install with rustup if needed)
-cargo +1.88.0 test --locked
-cargo +1.88.0 test --locked --manifest-path src-tauri/Cargo.toml
+cargo +1.92.0 test --locked
+cargo +1.92.0 test --locked --manifest-path src-tauri/Cargo.toml
 ```
+
+### Dependency security
+
+Dependabot groups routine updates weekly. The Dependency Audit workflow scans
+the npm and both Cargo lockfiles on dependency pull requests and every Monday.
+Repository maintainers can subscribe to **Watch → Custom → Security alerts**
+and enable the Dependabot email digest in their GitHub notification settings.
+
+[RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html)
+remains visible in the Cargo audit summaries. CSV Align uses `chrono` to parse
+user-supplied date formats stored in comparison configurations. Removing it
+requires a compatible parser and an audit of existing saved formats. The Tauri
+lockfile also records it as an optional dependency of `serde_with`.
 
 ### Production builds
 

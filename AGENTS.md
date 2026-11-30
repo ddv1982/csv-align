@@ -8,11 +8,11 @@
 
 ## Run And Verify
 - Web app: build the frontend first, then run `cargo run`. `cargo run` serves `frontend/dist`; it does not build the frontend for you.
-- Desktop dev: `cargo tauri dev`. `src-tauri/tauri.conf.json` already runs `cd frontend && npm run dev` first.
+- Desktop dev: `cargo tauri dev`. `src-tauri/tauri.conf.json` already runs `npm run dev` in `frontend/` first.
 - Root Rust validation for code changes: `cargo fmt --check && cargo test && cargo clippy -- -D warnings`.
 - Tauri wrapper tests from the repository root: `cargo test --manifest-path src-tauri/Cargo.toml`.
 - Frontend validation from the repository root: `npm --prefix frontend test && npm --prefix frontend run lint && npm --prefix frontend run build`. CI gates on Vitest, lint and build.
-- Minimum supported Rust version: 1.88. Verify both locked crates with `cargo +1.88.0 test --locked` and `cargo +1.88.0 test --locked --manifest-path src-tauri/Cargo.toml`.
+- Minimum supported Rust version: 1.92. Verify both locked crates with `cargo +1.92.0 test --locked` and `cargo +1.92.0 test --locked --manifest-path src-tauri/Cargo.toml`.
 
 ## Testing Layout
 - Top-level `tests/*.rs` are the shared library's public integration/regression tests.

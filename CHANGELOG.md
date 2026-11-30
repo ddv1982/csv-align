@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.5 - 2026-11-30
+
+- Patch vulnerable dependencies in the web and desktop builds and audit all three lockfiles on a weekly schedule and on dependency pull requests.
+- Upgrade to Tauri 2.13 and the maintained Linux GTK bindings. Raise the minimum Rust version to 1.92.
+
 ## v2.2.4 - 2026-10-13
 
 - Remove the visible warning beneath Run Comparison while preserving the disabled-button explanation for screen readers and all comparison validation rules.

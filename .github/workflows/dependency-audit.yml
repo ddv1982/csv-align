@@ -1,0 +1,61 @@
+name: Dependency Audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'src-tauri/Cargo.toml'
+      - 'src-tauri/Cargo.lock'
+      - 'frontend/package.json'
+      - 'frontend/package-lock.json'
+      - '.github/workflows/dependency-audit.yml'
+  schedule:
+    - cron: '31 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  npm-audit:
+    name: Audit npm lockfile
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm audit --package-lock-only
+        working-directory: frontend
+
+  cargo-audit:
+    name: Audit Cargo lockfile (${{ matrix.lockfile }})
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        lockfile: [Cargo.lock, src-tauri/Cargo.lock]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-audit@0.23.0
+      - name: Audit locked crates
+        shell: bash
+        env:
+          LOCKFILE: ${{ matrix.lockfile }}
+        run: |
+          printf '### Cargo audit\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
+          audit_status=0
+          cargo audit --deny unsound --color never --file "$LOCKFILE" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || audit_status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$audit_status"
