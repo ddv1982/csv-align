@@ -30,7 +30,7 @@ uuid = { version = "1.23.3", features = ["v4"] }
 parking_lot = "0.12.5"
 
 [dev-dependencies]
-criterion = "0.5"
+criterion = "0.8"
 tower = { version = "0.5.3", features = ["util"] }
 
 [[bench]]
